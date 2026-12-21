@@ -37,6 +37,31 @@ export async function validateKit(root = ROOT) {
     }
   }
 
+  const mirroredPaths = [
+    'SKILL.md',
+    'references/architecture.md',
+    'references/stage-roadmap.md',
+    'references/data-and-mcp.md',
+    'references/security.md',
+    'references/cloudflare.md',
+    'references/verification.md',
+    'templates/AGENTS.md',
+    'templates/mcp.astra.example.json',
+  ];
+  for (const relative of mirroredPaths) {
+    const bundledPath = path.join(root, 'skills/astra-platform', relative);
+    const workspacePath = path.join(root, '.agents/skills/astra-platform-engineering', relative);
+    try {
+      const bundled = await readFile(bundledPath, 'utf8');
+      const workspace = await readFile(workspacePath, 'utf8');
+      if (bundled !== workspace) {
+        errors.push('Orca workspace skill copy differs from bundled reference: ' + relative);
+      }
+    } catch {
+      errors.push('Missing or unreadable Orca workspace skill copy: ' + relative);
+    }
+  }
+
   const skillPath = path.join(root, 'skills/astra-platform/SKILL.md');
   try {
     const skill = await readFile(skillPath, 'utf8');
