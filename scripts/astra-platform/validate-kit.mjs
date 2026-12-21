@@ -17,13 +17,9 @@ const requiredFiles = [
   'skills/astra-platform/templates/mcp.astra.example.json',
 ];
 
-const requiredSecurityPhrases = [
-  'verified',
-  'fail closed',
-  'tenant',
-  'instance',
-  'idempotency',
-  'synthetic',
+const requiredConcepts = [
+  ['skills/astra-platform/references/security.md', ['verified', 'fail closed', 'tenant', 'instance']],
+  ['skills/astra-platform/references/verification.md', ['idempotency', 'synthetic']],
 ];
 
 export async function validateKit(root = ROOT) {
@@ -82,14 +78,12 @@ export async function validateKit(root = ROOT) {
     // The missing-file error above is the useful diagnosis.
   }
 
-  for (const file of [
-    'skills/astra-platform/references/security.md',
-  ]) {
+  for (const [file, phrases] of requiredConcepts) {
     try {
       const content = (await readFile(path.join(root, file), 'utf8')).toLowerCase();
-      for (const phrase of requiredSecurityPhrases) {
+      for (const phrase of phrases) {
         if (!content.includes(phrase)) {
-          errors.push(file + ' is missing required security concept: ' + phrase);
+          errors.push(file + ' is missing required concept: ' + phrase);
         }
       }
     } catch {
