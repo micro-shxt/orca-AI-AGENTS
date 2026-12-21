@@ -1,0 +1,12 @@
+{
+  "mcpServers": {
+    "cloudflare-api": {
+      "type": "http",
+      "url": "https://mcp.cloudflare.com/mcp"
+    },
+    "astra-platform": {
+      "type": "http",
+      "url": "https://REPLACE-WITH-ASTRA-WORKER.workers.dev/mcp"
+    }
+  }
+}
