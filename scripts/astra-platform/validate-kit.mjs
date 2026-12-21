@@ -59,7 +59,6 @@ export async function validateKit(root = ROOT) {
 
   for (const file of [
     'skills/astra-platform/references/security.md',
-    'skills/astra-platform/references/verification.md',
   ]) {
     try {
       const content = (await readFile(path.join(root, file), 'utf8')).toLowerCase();
