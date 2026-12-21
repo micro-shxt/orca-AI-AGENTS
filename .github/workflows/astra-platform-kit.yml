@@ -1,0 +1,36 @@
+name: ASTRA platform engineering kit
+
+on:
+  pull_request:
+    paths:
+      - "skills/astra-platform/**"
+      - ".agents/skills/astra-platform-engineering/**"
+      - "scripts/astra-platform/**"
+      - "tests/astra-platform/**"
+      - ".github/workflows/astra-platform-kit.yml"
+  push:
+    branches:
+      - main
+      - astra-platform-engineering
+    paths:
+      - "skills/astra-platform/**"
+      - ".agents/skills/astra-platform-engineering/**"
+      - "scripts/astra-platform/**"
+      - "tests/astra-platform/**"
+      - ".github/workflows/astra-platform-kit.yml"
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Validate ASTRA skill pack
+        run: node scripts/astra-platform/validate-kit.mjs
+      - name: Test ASTRA skill pack
+        run: node --test tests/astra-platform/validate-kit.test.mjs
