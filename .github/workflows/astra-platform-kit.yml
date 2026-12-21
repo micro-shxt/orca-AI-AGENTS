@@ -4,6 +4,7 @@ on:
   pull_request:
     paths:
       - "skills/astra-platform/**"
+      - ".agents/skills/astra-platform-engineering/**"
       - "scripts/astra-platform/**"
       - "tests/astra-platform/**"
       - ".github/workflows/astra-platform-kit.yml"
