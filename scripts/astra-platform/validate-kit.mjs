@@ -22,7 +22,8 @@ const requiredConcepts = [
   ['skills/astra-platform/references/verification.md', ['idempotency', 'synthetic']],
 ];
 
-// Keep the project-local skill synchronized with the reference pack used for reviews.\nexport async function validateKit(root = ROOT) {
+// Keep the project-local skill synchronized with the reference pack used for reviews.
+export async function validateKit(root = ROOT) {
   const errors = [];
 
   for (const file of requiredFiles) {
