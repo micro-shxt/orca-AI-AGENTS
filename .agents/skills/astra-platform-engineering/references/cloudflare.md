@@ -67,9 +67,19 @@ Cloudflare provides a managed API MCP endpoint at:
 
 https://mcp.cloudflare.com/mcp
 
-Configure it in Orca's MCP settings using the remote HTTP transport and complete Cloudflare OAuth. Grant only the account/product permissions required for the current task. For unattended CI, use a dedicated narrowly scoped API token held in CI secrets, not a personal all-access token.
+Configure it on the host that will run the ASTRA engineering workspace:
 
-The Cloudflare MCP connection gives an agent the ability to operate Cloudflare APIs. It does not provide access to ASTRA's AppDeploy database or grant ASTRA end users permissions.
+1. In Orca, open Settings → MCP servers.
+2. Choose Custom server and paste https://mcp.cloudflare.com/mcp.
+3. Complete Cloudflare OAuth in the browser and select only the account/product permissions needed for ASTRA Worker development and deployment.
+4. Open Settings → Repository → MCP servers for the ASTRA engineering workspace and enable the Cloudflare server for that repository. Host-level servers are not automatically enabled for every repository.
+5. Start a new agent session (or let the current chat pick up the connection on its next turn) and verify the server reports signed in and its identity/account is the intended one.
+
+Orca's current documented setup is at https://orca.dev/docs/agents/mcp-servers. Cloudflare's managed API MCP documentation is at https://developers.cloudflare.com/agents/model-context-protocol/cloudflare/servers-for-cloudflare/.
+
+For unattended CI, use a dedicated narrowly scoped API token held in CI secrets, not a personal all-access token. Never put the token in a repository file or prompt.
+
+The Cloudflare MCP connection gives an agent the ability to operate Cloudflare APIs. It does not provide access to ASTRA's AppDeploy database or grant ASTRA end users permissions. Those remain separate integration and authorization boundaries.
 
 ## Development and deployment sequence
 
